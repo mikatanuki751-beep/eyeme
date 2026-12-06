@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>eyeme.</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="eyeme">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#6A5BB1">
+<meta name="robots" content="noindex">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+  :root { color-scheme: light dark; }
+  body {
+    margin: 0; min-height: 100vh; display: grid; place-items: center;
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif;
+    background: #F6F4FC; color: #2B2640;
+  }
+  @media (prefers-color-scheme: dark) { body { background: #1C1A24; color: #ECE9F6; } }
+  main { max-width: 360px; padding: 32px 24px; text-align: center; }
+  img { width: 96px; height: 96px; border-radius: 22px; }
+  h1 { font-size: 22px; margin: 16px 0 8px; }
+  p { line-height: 1.7; margin: 8px 0; }
+  ol { text-align: left; line-height: 1.8; padding-left: 1.4em; }
+  input {
+    width: 100%; box-sizing: border-box; margin-top: 8px; padding: 12px;
+    border: 1px solid #B9B1DA; border-radius: 12px; font-size: 16px;
+    background: transparent; color: inherit;
+  }
+  .btn {
+    display: inline-block; margin-top: 16px; padding: 12px 28px; border: 0; border-radius: 999px;
+    background: #6A5BB1; color: #fff; text-decoration: none; font-weight: 600; font-size: 16px;
+  }
+  .err { color: #B3261E; min-height: 1.7em; }
+  .small { font-size: 13px; opacity: .75; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <img src="icon-180.png" alt="">
+  <h1>eyeme.</h1>
+
+  <!-- Safari などで開いたとき：ホーム画面への追加の案内 -->
+  <section id="guide" hidden>
+    <p>ホーム画面に置くと、eyemeのアイコンで開けます。</p>
+    <ol>
+      <li>Safariの下の共有ボタン（□に↑）を押す</li>
+      <li>「ホーム画面に追加」を押す</li>
+      <li>右上の「追加」を押す</li>
+    </ol>
+    <p class="small">追加したら、ホーム画面のeyemeから開いてください。</p>
+  </section>
+
+  <!-- ホーム画面から初めて開いたとき：自分のeyemeのURLを1回だけ入れる -->
+  <section id="setup" hidden>
+    <p>はじめに、あなたのeyemeのURLを貼ってください。<br>この端末に覚えるので、次からは入れなくて大丈夫です。</p>
+    <input id="url" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false"
+           placeholder="https://script.google.com/macros/s/…/exec">
+    <p class="err" id="err"></p>
+    <button class="btn" id="save" type="button">覚えて開く</button>
+  </section>
+
+  <p id="moving" hidden>開いています…</p>
+</main>
+<script>
+  // 本体（Google Apps Script のウェブアプリ）のURLは、このページには書かない。
+  // ホーム画面から初めて開いたときに1回だけ入れてもらい、その端末の中（localStorage）に覚える。
+  var KEY = 'eyeme.appUrl';
+  var URL_RE = /^https:\/\/script\.google\.com\/(a\/macros\/[^\/]+|macros)\/s\/[A-Za-z0-9_-]+\/exec$/;
+  var $ = function (id) { return document.getElementById(id); };
+  var standalone = window.navigator.standalone === true ||
+    (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+
+  function saved() {
+    try { var v = localStorage.getItem(KEY) || ''; return URL_RE.test(v) ? v : ''; } catch (e) { return ''; }
+  }
+  function go(url) { $('setup').hidden = true; $('moving').hidden = false; location.replace(url); }
+
+  if (!standalone) {
+    $('guide').hidden = false;
+  } else if (saved()) {
+    go(saved());
+  } else {
+    $('setup').hidden = false;
+  }
+
+  $('save').addEventListener('click', function () {
+    var v = $('url').value.trim();
+    if (!URL_RE.test(v)) { $('err').textContent = 'eyemeのURL（https://script.google.com/… /exec）を貼ってください'; return; }
+    try { localStorage.setItem(KEY, v); } catch (e) {}
+    go(v);
+  });
+</script>
+</body>
+</html>
