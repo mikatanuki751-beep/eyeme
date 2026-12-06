@@ -1,6 +1,6 @@
 {
   "name": "eyeme.",
-  "short_name": "eyeme",
+  "short_name": "eyeme.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

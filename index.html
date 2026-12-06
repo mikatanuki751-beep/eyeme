@@ -6,7 +6,7 @@
 <title>eyeme.</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="eyeme">
+<meta name="apple-mobile-web-app-title" content="eyeme.">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#6A5BB1">
 <meta name="robots" content="noindex">
@@ -47,18 +47,18 @@
 
   <!-- Safari などで開いたとき：ホーム画面への追加の案内 -->
   <section id="guide" hidden>
-    <p>ホーム画面に置くと、eyemeのアイコンで開けます。</p>
+    <p>ホーム画面に置くと、eyeme.のアイコンで開けます。</p>
     <ol>
       <li>Safariの下の共有ボタン（□に↑）を押す</li>
       <li>「ホーム画面に追加」を押す</li>
       <li>右上の「追加」を押す</li>
     </ol>
-    <p class="small">追加したら、ホーム画面のeyemeから開いてください。</p>
+    <p class="small">追加したら、ホーム画面のeyeme.から開いてください。</p>
   </section>
 
-  <!-- ホーム画面から初めて開いたとき：自分のeyemeのURLを1回だけ入れる -->
+  <!-- ホーム画面から初めて開いたとき：自分のeyeme.のURLを1回だけ入れる -->
   <section id="setup" hidden>
-    <p>はじめに、あなたのeyemeのURLを貼ってください。<br>この端末に覚えるので、次からは入れなくて大丈夫です。</p>
+    <p>はじめに、あなたのeyeme.のURLを貼ってください。<br>この端末に覚えるので、次からは入れなくて大丈夫です。</p>
     <input id="url" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false"
            placeholder="https://script.google.com/macros/s/…/exec">
     <p class="err" id="err"></p>
@@ -91,7 +91,7 @@
 
   $('save').addEventListener('click', function () {
     var v = $('url').value.trim();
-    if (!URL_RE.test(v)) { $('err').textContent = 'eyemeのURL（https://script.google.com/… /exec）を貼ってください'; return; }
+    if (!URL_RE.test(v)) { $('err').textContent = 'eyeme.のURL（https://script.google.com/… /exec）を貼ってください'; return; }
     try { localStorage.setItem(KEY, v); } catch (e) {}
     go(v);
   });
